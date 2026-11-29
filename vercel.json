@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/herd-financial-model/index.html"
+    },
+    {
+      "source": "/model.txt",
+      "destination": "/herd-financial-model/model.txt"
+    }
+  ]
+}
