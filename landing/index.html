@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>HERD financial model</title>
+<meta name="description" content="HERD Ltd financial model: the Excel workbook and the live dashboard for sensitivity analysis.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2297%2073%201808%20600%22%20fill%3D%22%23111111%22%3E%0A%3Crect%20x%3D%2297%22%20y%3D%2273%22%20width%3D%22117%22%20height%3D%22597%22/%3E%0A%3Crect%20x%3D%22454%22%20y%3D%2273%22%20width%3D%22117%22%20height%3D%22597%22/%3E%0A%3Crect%20x%3D%22658%22%20y%3D%2273%22%20width%3D%22385%22%20height%3D%22105%22/%3E%0A%3Crect%20x%3D%22658%22%20y%3D%22308%22%20width%3D%22357%22%20height%3D%22102%22/%3E%0A%3Crect%20x%3D%22658%22%20y%3D%22567%22%20width%3D%22385%22%20height%3D%22103%22/%3E%0A%3Cpath%20d%3D%22M1125%2C73H1310C1405%2C73%201473%2C145%201473%2C240C1473%2C318%201428%2C378%201362%2C398C1412%2C408%201443%2C442%201443%2C482V620C1443%2C642%201456%2C660%201473%2C672H1350C1332%2C660%201320%2C640%201320%2C615V472C1320%2C436%201298%2C410%201262%2C410H1125V308H1285C1325%2C308%201357%2C280%201357%2C243C1357%2C206%201327%2C178%201290%2C178H1125Z%22/%3E%0A%3Cpath%20d%3D%22M1555%2C75H1725C1835%2C75%201905%2C170%201905%2C372C1905%2C575%201835%2C672%201730%2C672H1555V567H1690C1762%2C567%201800%2C502%201800%2C372C1800%2C244%201762%2C178%201695%2C178H1555Z%22/%3E%0A%3C/svg%3E%0A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfaf7;--ink:#111;--mute:#5f5e5a;--mag:#E6007E;--cyan:#00AEEF;--yel:#FFE14D}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Space Mono",ui-monospace,Menlo,monospace;
+  display:grid;place-items:center;padding:34px 16px;
+  background-image:radial-gradient(rgba(230,0,126,.13) 1.4px,transparent 1.6px);background-size:13px 13px}
+main{width:min(660px,100%);background:var(--bg);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:55px 34px;text-align:center}
+.mark{display:block;height:44px;width:auto;margin:0 auto 21px}
+p{margin:0 0 34px;color:var(--mute);font-size:13px}
+nav{display:grid;gap:21px}
+a.btn{display:block;padding:21px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;font-size:16px;line-height:1.35;transition:box-shadow .12s,transform .12s}
+a.btn small{display:block;font-weight:400;font-size:12px;margin-top:4px}
+a.xl{background:var(--yel)}
+a.dash{background:var(--cyan)}
+a.btn:hover,a.btn:focus-visible{box-shadow:5px 5px 0 var(--ink);transform:translate(-2px,-2px);outline:none}
+a.btn:focus-visible{outline:3px solid var(--mag);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <svg class="mark" viewBox="97 73 1808 600" fill="currentColor" role="img" aria-label="HERD"><rect x="97" y="73" width="117" height="597"/>
+<rect x="454" y="73" width="117" height="597"/>
+<rect x="658" y="308" width="357" height="102"/>
+<rect x="658" y="567" width="385" height="103"/>
+<rect x="658" y="73" width="385" height="105"/>
+<path d="M1125,73H1310C1405,73 1473,145 1473,240C1473,318 1428,378 1362,398C1412,408 1443,442 1443,482V620C1443,642 1456,660 1473,672H1350C1332,660 1320,640 1320,615V472C1320,436 1298,410 1262,410H1125V308H1285C1325,308 1357,280 1357,243C1357,206 1327,178 1290,178H1125Z"/>
+<path d="M1555,75H1725C1835,75 1905,170 1905,372C1905,575 1835,672 1730,672H1555V567H1690C1762,567 1800,502 1800,372C1800,244 1762,178 1695,178H1555Z"/></svg>
+  <p>Financial model, Ohm Stone and Hearth Stone, Nov 2026 to Jun 2031</p>
+  <nav aria-label="Financial model">
+    <a class="btn xl" href="https://imperiallondon-my.sharepoint.com/:x:/g/personal/ak3224_ic_ac_uk/IQC2qX3TcGlLSYQKxYp8VNfNAT35cu_2CdlYIdt1yiC7ksA?e=fpX4Ii" target="_blank" rel="noopener">Financial Model OneDrive (Excel)<small>The full workbook</small></a>
+    <a class="btn dash" href="https://herdfinancialmodeldash.vercel.app" target="_blank" rel="noopener">Financial Model Dashboard for Sensitivity Analysis<small>Change any assumption and watch it rerun</small></a>
+  </nav>
+</main>
+</body>
+</html>
