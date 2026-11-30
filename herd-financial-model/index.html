@@ -396,7 +396,7 @@ a{color:inherit;text-decoration-color:var(--mag);text-decoration-thickness:2px;t
         <div class="scroll"><table class="alist" id="astbl"></table></div>
       </section>
       <a class="jump" href="#levers">Change the numbers</a>
-      <p class="foot">Built from HERD_financial_model_v0.3.xlsx, then updated for the Dec 2026 team review: new prices, lower CAC, no Makerversity in Worst, and the founder, CEO and hire pay plan. The spreadsheet does not yet carry those changes, so the Excel download will not match this page until it is updated. Monthly model, Nov 2026 to Jun 2031. Prices and costs ex VAT.</p>
+      <p class="foot">Built from HERD_financial_model_v0.3.xlsx, then updated for the Dec 2026 team review: new prices, lower CAC, no Makerversity in Worst, and the founder, CEO and hire pay plan. The spreadsheet carries the same changes: at the Worst, Average, Best and Larger SOM settings every figure matches it. Monthly model, Nov 2026 to Jun 2031. Prices and costs ex VAT.</p>
     </div>
   </div>
 </main>
@@ -1131,7 +1131,7 @@ document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click'
 document.querySelectorAll('.tabs button[data-m]').forEach(b => b.addEventListener('click', () => { metric = b.dataset.m; document.querySelectorAll('.tabs button[data-m]').forEach(x=>x.setAttribute('aria-pressed', x===b)); tornado(); }));
 $('reset').addEventListener('click', () => { S = Object.assign({}, BASE); scen='Average'; render(); });
 // ---- Excel export: the spreadsheet with these settings written into its inputs
-const XC = {"lv_units": "B8", "lv_price": "B9", "lv_cost": "B10", "lv_delay": "B11", "lv_grantf": "B12", "lv_ret": "B13", "lv_oneoff": "B14", "lv_rent": "B17", "lv_cac": "B15", "lv_moulds": "B16", "ohm_u1": "C41", "ohm_u2": "D41", "ohm_u3": "E41", "ttb_u1": "C42", "ttb_u2": "D42", "ttb_u3": "E42", "tth_u1": "C43", "tth_u2": "D43", "tth_u3": "E43", "ohm_pil": "F41", "ttb_pil": "F42", "ohm_price": "B41", "ttb_price": "B42", "tth_price": "B43", "ohm_cut": "H41", "tth_cut": "H43", "mkt_place": "B133", "rent_amt": "B132", "t_ws_s": "B26", "fsal": "B167", "fstart": "B169", "sal": "B170", "t_hire": "B33", "bridge_amt": "B184", "bridge_m": "B185", "seis_amt": "B183", "t_seis": "B32", "prpct": "B134", "wtp": "B53", "war": "B75", "mag_p": "B162", "mag_s1": "C163", "mag_s2": "D163", "mag_s3": "E163", "mag_c": "B164", "tixp": "B146", "tix": "B145", "evexp": "B149", "inv_m": "B46", "atw": "B47", "atw_m": "B48", "sell_m": "B49", "don_p": "B189", "don_b": "B190", "ip_pct": "B107"};
+const XC = {"lv_units": "B8", "lv_price": "B9", "lv_cost": "B10", "lv_delay": "B11", "lv_grantf": "B12", "lv_ret": "B13", "lv_oneoff": "B14", "lv_rent": "B17", "lv_cac": "B15", "lv_moulds": "B16", "ohm_u1": "C41", "ohm_u2": "D41", "ohm_u3": "E41", "ttb_u1": "C42", "ttb_u2": "D42", "ttb_u3": "E42", "tth_u1": "C43", "tth_u2": "D43", "tth_u3": "E43", "ohm_pil": "F41", "ttb_pil": "F42", "ohm_price": "B41", "ttb_price": "B42", "tth_price": "B43", "ohm_cut": "H41", "tth_cut": "H43", "mkt_place": "B133", "rent_amt": "B132", "t_ws_s": "B26", "fsal": "B167", "fstart": "B169", "sal": "B170", "t_hire": "B33", "fsal2": "B171", "fstep": "B172", "ceo": "B173", "ceo2": "B174", "hire_m": "B175", "bridge_amt": "B189", "bridge_m": "B190", "seis_amt": "B188", "t_seis": "B32", "prpct": "B134", "wtp": "B53", "war": "B75", "mag_p": "B162", "mag_s1": "C163", "mag_s2": "D163", "mag_s3": "E163", "mag_c": "B164", "tixp": "B146", "tix": "B145", "evexp": "B149", "inv_m": "B46", "atw": "B47", "atw_m": "B48", "sell_m": "B49", "don_p": "B194", "don_b": "B195", "ip_pct": "B107"};
 const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
 const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
 async function inflateRaw(u8){ const s = new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw')); return new Uint8Array(await new Response(s).arrayBuffer()); }
@@ -1179,7 +1179,7 @@ function exportValues(s){
    ['ohm_price','pOhm'],['ttb_price','pTTB'],['tth_price','pTTH'],['ohm_cut','cutOhm'],['tth_cut','cutOhm'],['mkt_place','mktPlace'],['rent_amt','rentAmt'],
    ['prpct','prpct'],['wtp','wtp'],['war','war'],['mag_p','magP'],['mag_s1','mag1'],['mag_s2','mag2'],['mag_s3','mag3'],['mag_c','magC'],['tixp','tixPrice'],['tix','tix'],['evexp','evexp'],
    ['inv_m','invM'],['ip_pct','pct'],['atw','atw'],['atw_m','atwM'],['sell_m','sellM'],['don_p','donPct'],['don_b','donBuf'],
-   ['t_ws_s','wsStart'],['fsal','fsal'],['fstart','fstart'],['sal','sal'],['t_hire','hireStart'],['bridge_amt','bridge'],['bridge_m','bridgeM'],['seis_amt','seis'],['t_seis','seisM']]
+   ['t_ws_s','wsStart'],['fsal','fsal'],['fstart','fstart'],['sal','sal'],['t_hire','hireStart'],['fsal2','fsal2'],['fstep','fstep'],['ceo','ceo'],['ceo2','ceo2'],['hire_m','hireMonths'],['bridge_amt','bridge'],['bridge_m','bridgeM'],['seis_amt','seis'],['t_seis','seisM']]
     .forEach(([c, k]) => { v[XC[c]] = +s[k]; });
   v[XC.tth_u1] = 0; v[XC.tth_u2] = 0;
   return v;
@@ -1200,7 +1200,7 @@ async function buildXlsx(s, label){
 }
 {
   const btn = $('xlbtn');
-  const label = () => `Exported from the HERD model page on ${new Date().toLocaleDateString('en-GB')}. The Average column of the scenario levers and the inputs hold the page's settings${scen === 'Custom' ? '' : ' (' + scen + ' case)'}. The Sensitivity tab and the written findings keep the spreadsheet's own runs. The page's pay plan (3 founders, CEO pay, pay rise, 12 month hire) is not in this spreadsheet yet, so its cash figures will differ from the page.`;
+  const label = () => `Exported from the HERD model page on ${new Date().toLocaleDateString('en-GB')}. The Average column of the scenario levers and the inputs hold the page's settings${scen === 'Custom' ? '' : ' (' + scen + ' case)'}. The Sensitivity tab and the written findings keep the spreadsheet's own runs.`;
   window.HERD_build = () => buildXlsx(S, label());
   window.HERD_checks = () => checkList(last);
   const wire = save => {
